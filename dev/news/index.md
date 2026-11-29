@@ -8,6 +8,12 @@
   [`install_dependencies()`](https://larmarange.github.io/guideR/dev/reference/install_dependencies.md)
   ([\#70](https://github.com/larmarange/guideR/issues/70))
 
+**Improvements**
+
+- [`theme_gtsummary_unweighted_n()`](https://larmarange.github.io/guideR/dev/reference/gtsummary_themes.md)
+  has been updated following cleaning in theme elements in `gtsummary`
+  version 2.7.0 ([\#71](https://github.com/larmarange/guideR/issues/71))
+
 ## guideR 0.12.0
 
 CRAN release: 2026-08-20
