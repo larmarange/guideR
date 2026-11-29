@@ -54,7 +54,7 @@ Suggests:
     ggupset,
     ggstats,
     gt,
-    gtsummary (>= 2.5.0),
+    gtsummary (>= 2.7.0),
     htmltools,
     htmlwidgets,
     khroma,

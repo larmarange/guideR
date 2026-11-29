@@ -159,14 +159,23 @@ theme_gtsummary_fisher_simulate_p <- function(
 #' apistrat$both[1:5] <- NA
 #' apistrat |>
 #'   srvyr::as_survey(strata = stype, weights = pw) |>
-#'   tbl_svysummary(include = c(stype, both), by = awards) |>
-#'   add_overall()
+#'   tbl_svysummary(include = c(awards, target), by = stype) |>
+#'   add_overall() |>
+#'   add_p()
 #'
 #' theme_gtsummary_unweighted_n()
 #' apistrat |>
 #'   srvyr::as_survey(strata = stype, weights = pw) |>
-#'   tbl_svysummary(include = c(stype, both), by = awards) |>
-#'   add_overall()
+#'   tbl_svysummary(include = c(awards, target), by = stype) |>
+#'   add_overall() |>
+#'   add_p()
+#'
+#' theme_gtsummary_unweighted_n(mean_sd = TRUE)
+#' apistrat |>
+#'   srvyr::as_survey(strata = stype, weights = pw) |>
+#'   tbl_svysummary(include = c(awards, target), by = stype) |>
+#'   add_overall() |>
+#'   add_p()
 #' }
 #'
 #' gtsummary::reset_gtsummary_theme()
@@ -196,10 +205,8 @@ theme_gtsummary_unweighted_n <- function(
         all_continuous() ~ "{mean} ({sd})",
         all_categorical() ~ cat_stat
       ),
-      "add_p.tbl_svysummary-arg:test" = list(
-        all_continuous() ~ guideR::svyttest_oneway,
-        all_categorical() ~ "svy.chisq.test"
-      ),
+      "add_p.tbl_svysummary-attr:test.continuous" = guideR::svyttest_oneway,
+      "add_p.tbl_svysummary-attr:test.categorical" = "svy.chisq.test",
       "add_ci.tbl_svysummary-arg:method" =
         list(all_continuous() ~ "svymean", all_categorical() ~ "svyprop.logit")
     )
@@ -209,6 +216,8 @@ theme_gtsummary_unweighted_n <- function(
         all_continuous() ~ "{median} ({p25}, {p75})",
         all_categorical() ~ cat_stat
       ),
+      "add_p.tbl_svysummary-attr:test.continuous" = "svy.wilcox.test",
+      "add_p.tbl_svysummary-attr:test.categorical" = "svy.chisq.test",
       "add_ci.tbl_svysummary-arg:method" =
         list(
           all_continuous() ~ "svymedian.mean",

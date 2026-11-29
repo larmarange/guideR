@@ -132,14 +132,23 @@ data("api", package = "survey")
 apistrat$both[1:5] <- NA
 apistrat |>
   srvyr::as_survey(strata = stype, weights = pw) |>
-  tbl_svysummary(include = c(stype, both), by = awards) |>
-  add_overall()
+  tbl_svysummary(include = c(awards, target), by = stype) |>
+  add_overall() |>
+  add_p()
 
 theme_gtsummary_unweighted_n()
 apistrat |>
   srvyr::as_survey(strata = stype, weights = pw) |>
-  tbl_svysummary(include = c(stype, both), by = awards) |>
-  add_overall()
+  tbl_svysummary(include = c(awards, target), by = stype) |>
+  add_overall() |>
+  add_p()
+
+theme_gtsummary_unweighted_n(mean_sd = TRUE)
+apistrat |>
+  srvyr::as_survey(strata = stype, weights = pw) |>
+  tbl_svysummary(include = c(awards, target), by = stype) |>
+  add_overall() |>
+  add_p()
 }
 
 gtsummary::reset_gtsummary_theme()
