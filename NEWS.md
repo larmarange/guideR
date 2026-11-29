@@ -4,6 +4,11 @@
 
 * new `engine` and `dev` arguments for `install_dependencies()` (#70)
 
+**Improvements**
+
+* `theme_gtsummary_unweighted_n()` has been updated following cleaning in
+  theme elements in `gtsummary` version 2.7.0 (#71)
+
 # guideR 0.12.0
 
 **New features**
